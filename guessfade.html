@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{margin: 0; padding: 0; text-decoration: none; list-style: none;}
+        body{width: 100vw; overflow-x: hidden;}
+
+        header{
+            width: 100%;
+            height: 60px;
+            background-color: #fff;
+            position: sticky;
+            top: 0; left: 0;
+            z-index: 10;
+        }
+
+        .inHeader{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 100px;
+            margin-left: 50px;
+        }
+
+        .inHeader > nav{
+            display: flex;
+            gap: 30px;
+        }
+
+        /* 이상 헤더 */
+
+        /* 이하 섹션 */
+        section{
+            width: 100%;
+            height: calc(100vh - 60px);
+        }
+
+        .mainBox{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            /* justify-content: center; */
+            overflow: hidden;
+        }
+
+        .mainImgBox{
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .main{
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-position: center;
+            background-size: cover;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.8s ease-in;
+            opacity: 0;
+        }
+
+        .main1{background-image: url(./img/img1.jpg);}
+        .main2{
+            background-image: url(./img/img2.jpg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .main2>h4, .main2>p, .main2>button{
+            margin-left: 12%;
+        }
+
+        .main3{background-image: url(./img/img3.jpg);}
+        .main4{background-image: url(./img/img4.jpg);}
+        .main5{background-image: url(./img/img5.webp);}
+        .main6{background-image: url(./img/img6.jpg);}
+
+        .main.on{opacity: 1;}
+
+        .main h4{
+            font-size: 70px;
+            font-weight: 300;
+        }
+
+        .main p{
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .main button{
+            background-color: transparent;
+            border: none;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #fff;
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .btnBox{
+            position: absolute;
+            width: 90%;
+            height: 100%;
+            z-index: 5;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            margin: 0 auto;
+            /* background-color: aquamarine; */
+        }
+
+        .btnBox>img{
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+        }
+
+        .idxBox{
+            width: 70px;
+            height: 30px;
+            background-color: rgba(0,0,0,0.5);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 5%;
+            border-radius: 30px;
+            text-align: center;
+            font-weight: bold;
+            line-height: 28px;
+            color: #fff;
+        }
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="inHeader">
+            <div class="logoBox">
+                <img src="./img/logo.png" width="95px" height="18px" alt="logo"/>
+            </div>
+            <nav>
+                <p>여성</p>
+                <p>남성</p>
+                <p>컬렉션</p>
+                <p>데님</p>
+                <p>가방</p>
+            </nav>
+        </div>
+    </header>
+
+    <section>
+        <div class="mainBox">
+
+            <div class="mainImgBox">
+                <div class="main main1 on"></div>
+                <div class="main main2">
+                    <h4>DENIM IS OUR WORLD</h4>
+                    <p>청량한 인디고 컬러 속 경쾌하게 스며든 NMIXX의 에너지</p>
+                    <button>View More +</button>
+                </div>
+                <div class="main main3">
+                    <h4>COOL TOUCH DENIM</h4>
+                    <p>더운 날엔 더 가볍게, 게스 쿨 터치 데님을 만나보세요.</p>
+                    <button>View More +</button>
+                </div>
+                <div class="main main4">
+                    <h4>ONLINE EXCLUSIVES</h4>
+                    <p>뉴 시즌을 특별하게 만들어줄 온라인 단독 컬렉션 Part.2</p>
+                    <button>View More +</button>
+                </div>
+                <div class="main main5">
+                    <h4>SPRING NEW COLLECTION</h4>
+                    <p>싱그러움이 피어나는 SS 시즌 컬렉션</p>
+                    <button>View More +</button>
+                </div>
+                <div class="main main6">
+                    <h4>NEW, NOW, NEXT</h4>
+                    <p>GUESS ft. NMIXX SUMMER HANDBAG</p>
+                    <button>View More +</button>
+                </div>
+            </div>
+
+            <div class="btnBox">
+                <img src="./img/main_arrow_left.svg" alt="leftBtn" onclick="prevImg()"/>
+                <img src="./img/main_arrow_right.svg" alt="rightBtn" onclick="nextImg()"/>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let imgs = document.querySelectorAll('.mainImgBox .main')
+        let count = 0;
+
+        function show(){
+            imgs.forEach((item)=>{
+                item.classList.remove('on')
+            })
+            imgs[count].classList.add('on')
+        }
+
+        function prevImg(){
+            count--;
+            if(count < 0){
+                count = imgs.length - 1 
+            }
+            show()
+        }
+
+
+        function nextImg(){
+            count++;
+            if(count >= imgs.length - 1){
+                count = 0
+            }
+            show()
+        }
+    </script>
+</body>
+</html>
